@@ -1,26 +1,3 @@
-<<<<<<< HEAD
-/* General Layout */
-.app {
-  display: flex;
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
-}
-
-.sidebar {
-  width: 250px;
-  background-color: #1e1e1e;
-  color: #d4d4d4;
-  padding: 10px;
-  border-right: 1px solid #333;
-  overflow-y: auto;
-}
-
-.main-content {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-=======
 * {
   margin: 0;
   padding: 0;
@@ -40,35 +17,27 @@ body {
   flex-direction: column;
   height: 100vh;
   background-color: #1e1e1e;
->>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  padding: 10px;
+  border-right: 1px solid #333;
+  overflow-y: auto;
+}
+
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-<<<<<<< HEAD
-  padding: 10px 20px;
-  background-color: #252526;
-  border-bottom: 1px solid #333;
-}
-
-.header h2 {
-  margin: 0;
-  font-size: 1.2em;
-}
-
-.editor-container {
-  flex-grow: 1;
-  height: calc(100vh - 50px); /* Adjust based on header height */
-}
-
-.file-header {
-    background-color: #2d2d2d;
-    color: #d4d4d4;
-    padding: 5px 10px;
-    font-family: monospace;
-=======
   padding: 1rem 2rem;
   background-color: #2d2d30;
   color: #cccccc;
@@ -106,7 +75,13 @@ body {
 .editor-container {
   flex: 1;
   overflow: hidden;
->>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f
+}
+
+.file-header {
+    background-color: #2d2d2d;
+    color: #d4d4d4;
+    padding: 5px 10px;
+    font-family: monospace;
 }
 
 /* Join Screen */
@@ -115,97 +90,6 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
-<<<<<<< HEAD
-  background-color: #2d2d2d;
-}
-
-.join-container {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  padding: 40px;
-  background-color: #1e1e1e;
-  border-radius: 8px;
-  text-align: center;
-}
-
-.join-container h1 {
-  margin-top: 0;
-}
-
-.join-container input {
-  padding: 10px;
-  border-radius: 4px;
-  border: 1px solid #555;
-  background-color: #333;
-  color: #fff;
-}
-
-.join-container button {
-  padding: 10px;
-  border-radius: 4px;
-  border: none;
-  background-color: #0e639c;
-  color: #fff;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.join-container button:disabled {
-  background-color: #555;
-  cursor: not-allowed;
-}
-
-.join-container button:hover:not(:disabled) {
-  background-color: #1177bb;
-}
-
-/* File Tree */
-.file-tree h3 {
-  margin-top: 0;
-  font-size: 1.1em;
-  color: #ccc;
-}
-
-.folder-item {
-  margin-left: 10px;
-}
-
-.folder-name {
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.folder-content {
-  margin-left: 15px;
-  border-left: 1px solid #444;
-  padding-left: 10px;
-}
-
-.file-item {
-  cursor: pointer;
-  padding: 3px 0;
-  border-radius: 3px;
-}
-
-.file-item:hover {
-  background-color: #2a2d2e;
-}
-
-/* Users */
-.users {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.user-badge {
-  padding: 5px 10px;
-  border-radius: 12px;
-  color: white;
-  font-size: 0.9em;
-}
-=======
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
@@ -261,6 +145,38 @@ body {
   cursor: not-allowed;
 }
 
+/* File Tree */
+.file-tree h3 {
+  margin-top: 0;
+  font-size: 1.1em;
+  color: #ccc;
+}
+
+.folder-item {
+  margin-left: 10px;
+}
+
+.folder-name {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.folder-content {
+  margin-left: 15px;
+  border-left: 1px solid #444;
+  padding-left: 10px;
+}
+
+.file-item {
+  cursor: pointer;
+  padding: 3px 0;
+  border-radius: 3px;
+}
+
+.file-item:hover {
+  background-color: #2a2d2e;
+}
+
 /* Remote Cursors */
 .remote-cursor {
   border-left: 2px solid currentColor;
@@ -279,4 +195,3 @@ body {
   white-space: nowrap;
   z-index: 1000;
 }
->>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f
