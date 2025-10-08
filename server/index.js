@@ -2,7 +2,10 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const cors = require('cors');
+<<<<<<< HEAD
 const axios = require('axios');
+=======
+>>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f
 const { v4: uuidv4 } = require('uuid');
 
 const app = express();
@@ -16,6 +19,7 @@ const io = new Server(server, {
   }
 });
 
+<<<<<<< HEAD
 // --- New Data Structures for Multi-File Sessions ---
 
 // In-memory store for active sessions
@@ -39,6 +43,21 @@ class Document {
     this.content = content;
     this.version = 0;
     this.operations = [];
+=======
+// Store active documents and sessions
+const documents = new Map();
+const sessions = new Map();
+const users = new Map();
+
+// Document structure
+class Document {
+  constructor(id) {
+    this.id = id;
+    this.content = '';
+    this.version = 0;
+    this.operations = [];
+    this.users = new Set();
+>>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f
   }
 
   applyOperation(operation) {
@@ -48,6 +67,7 @@ class Document {
   }
 }
 
+<<<<<<< HEAD
 // Represents a collaborative session
 class Session {
   constructor(id) {
@@ -185,6 +205,69 @@ io.on('connection', (socket) => {
 
     socket.join(sessionId);
     session.users.add(socket.id);
+=======
+// Operational Transform implementation
+class OTServer {
+  static transform(op1, op2) {
+    // Simple character-level OT
+    if (op1.type === 'insert' && op2.type === 'insert') {
+      if (op1.position < op2.position) {
+        return { ...op2, position: op2.position + op1.text.length };
+      } else if (op1.position > op2.position) {
+        return { ...op1, position: op1.position + op2.text.length };
+      } else {
+        // Same position - use client ID to determine order
+        if (op1.clientId < op2.clientId) {
+          return { ...op2, position: op2.position + op1.text.length };
+        } else {
+          return { ...op1, position: op1.position + op2.text.length };
+        }
+      }
+    } else if (op1.type === 'delete' && op2.type === 'delete') {
+      if (op1.position < op2.position) {
+        return { ...op2, position: op2.position - op1.length };
+      } else if (op1.position > op2.position) {
+        return { ...op1, position: op1.position - op2.length };
+      }
+    } else if (op1.type === 'insert' && op2.type === 'delete') {
+      if (op1.position <= op2.position) {
+        return { ...op2, position: op2.position + op1.text.length };
+      }
+    } else if (op1.type === 'delete' && op2.type === 'insert') {
+      if (op2.position <= op1.position) {
+        return { ...op1, position: op1.position + op2.text.length };
+      }
+    }
+    return op2;
+  }
+
+  static applyOperation(content, operation) {
+    if (operation.type === 'insert') {
+      return content.slice(0, operation.position) +
+             operation.text +
+             content.slice(operation.position);
+    } else if (operation.type === 'delete') {
+      return content.slice(0, operation.position) +
+             content.slice(operation.position + operation.length);
+    }
+    return content;
+  }
+}
+
+io.on('connection', (socket) => {
+  console.log(`User connected: ${socket.id}`);
+
+  // Join or create document session
+  socket.on('join-document', ({ documentId, username }) => {
+    let doc = documents.get(documentId);
+    if (!doc) {
+      doc = new Document(documentId);
+      documents.set(documentId, doc);
+    }
+
+    socket.join(documentId);
+    doc.users.add(socket.id);
+>>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f
 
     const user = {
       id: socket.id,
@@ -194,6 +277,7 @@ io.on('connection', (socket) => {
     };
     users.set(socket.id, user);
 
+<<<<<<< HEAD
     // Send file tree and initial file content
     const fileTree = session.getSerializableFileTree();
     const initialFile = 'README.md';
@@ -236,15 +320,47 @@ io.on('connection', (socket) => {
 
     let transformedOp = operation;
     const concurrentOps = doc.operations.filter(op => op.version >= operation.baseVersion);
+=======
+    // Send current document state
+    socket.emit('document-loaded', {
+      content: doc.content,
+      version: doc.version,
+      users: Array.from(doc.users).map(uid => users.get(uid))
+    });
+
+    // Notify others
+    socket.to(documentId).emit('user-joined', user);
+
+    console.log(`User ${user.username} joined document ${documentId}`);
+  });
+
+  // Handle operations
+  socket.on('operation', ({ documentId, operation }) => {
+    const doc = documents.get(documentId);
+    if (!doc) return;
+
+    // Apply operation with OT
+    let transformedOp = operation;
+
+    // Transform against concurrent operations
+    const concurrentOps = doc.operations.filter(op =>
+      op.version >= operation.baseVersion
+    );
+>>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f
 
     for (const concurrentOp of concurrentOps) {
       transformedOp = OTServer.transform(concurrentOp, transformedOp);
     }
 
+<<<<<<< HEAD
+=======
+    // Apply to document
+>>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f
     doc.content = OTServer.applyOperation(doc.content, transformedOp);
     transformedOp.version = doc.version;
     doc.applyOperation(transformedOp);
 
+<<<<<<< HEAD
     socket.to(sessionId).emit('operation', {
       filePath,
       operation: transformedOp,
@@ -260,6 +376,24 @@ io.on('connection', (socket) => {
       socket.to(sessionId).emit('cursor-update', {
         userId: socket.id,
         filePath,
+=======
+    // Broadcast to other clients
+    socket.to(documentId).emit('operation', {
+      operation: transformedOp,
+      userId: socket.id
+    });
+
+    console.log(`Operation applied: ${transformedOp.type} at ${transformedOp.position}`);
+  });
+
+  // Cursor position updates
+  socket.on('cursor-move', ({ documentId, cursor }) => {
+    const user = users.get(socket.id);
+    if (user) {
+      user.cursor = cursor;
+      socket.to(documentId).emit('cursor-update', {
+        userId: socket.id,
+>>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f
         cursor,
         username: user.username,
         color: user.color
@@ -267,6 +401,7 @@ io.on('connection', (socket) => {
     }
   });
 
+<<<<<<< HEAD
   // Disconnect
   socket.on('disconnect', () => {
     console.log(`User disconnected: ${socket.id}`);
@@ -284,10 +419,48 @@ io.on('connection', (socket) => {
       }
     });
     users.delete(userId);
+=======
+  // Selection updates
+  socket.on('selection-change', ({ documentId, selection }) => {
+    const user = users.get(socket.id);
+    if (user) {
+      socket.to(documentId).emit('selection-update', {
+        userId: socket.id,
+        selection,
+        username: user.username,
+        color: user.color
+      });
+    }
+  });
+
+  // Disconnect
+  socket.on('disconnect', () => {
+    console.log(`User disconnected: ${socket.id}`);
+
+    // Remove user from all documents
+    documents.forEach((doc, docId) => {
+      if (doc.users.has(socket.id)) {
+        doc.users.delete(socket.id);
+        io.to(docId).emit('user-left', { userId: socket.id });
+
+        // Clean up empty documents
+        if (doc.users.size === 0) {
+          documents.delete(docId);
+          console.log(`Document ${docId} deleted (no active users)`);
+        }
+      }
+    });
+
+    users.delete(socket.id);
+>>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f
   });
 });
 
 const PORT = process.env.PORT || 3001;
 server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+<<<<<<< HEAD
 });
+=======
+});
+>>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f

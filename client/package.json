@@ -10,10 +10,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
+<<<<<<< HEAD
     "@monaco-editor/react": "^4.6.0",
     "axios": "^1.12.2",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+=======
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "@monaco-editor/react": "^4.6.0",
+>>>>>>> e6a7a0a30b733e9ea345640cb7eed95f70a62c8f
     "socket.io-client": "^4.6.1",
     "uuid": "^9.0.0"
   },
