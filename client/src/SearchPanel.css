@@ -1,0 +1,64 @@
+/* SearchPanel.css - VS Code-like search panel styles */
+
+.search-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.search-input-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #454545;
+  border-radius: 3px;
+  background-color: #2d2d2d;
+  color: #cccccc;
+  font-size: 13px;
+}
+
+.search-btn {
+  background-color: #0e639c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.search-btn:hover {
+  background-color: #1177bb;
+}
+
+.search-results {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  padding: 6px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.search-result-item:hover {
+  background-color: #2a2d2e;
+}
+
+.result-file {
+  font-size: 12px;
+  color: #4e94ce;
+  margin-bottom: 4px;
+}
+
+.result-content {
+  font-size: 13px;
+  color: #9eaab5;
+  padding-left: 10px;
+}

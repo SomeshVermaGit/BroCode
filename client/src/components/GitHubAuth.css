@@ -1,0 +1,41 @@
+/* GitHubAuth.css - Styles for GitHub authentication component */
+
+.github-auth {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.username {
+  font-weight: 500;
+  color: #cccccc;
+}
+
+.login-btn, .logout-btn {
+  background-color: #0e639c;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: center;
+}
+
+.login-btn:hover, .logout-btn:hover {
+  background-color: #1177bb;
+}

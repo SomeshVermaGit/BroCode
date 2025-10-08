@@ -1,0 +1,43 @@
+/* StatusBar.css - VS Code-like status bar styles */
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 22px;
+  background-color: #0078d4;
+  color: #ffffff;
+  font-size: 12px;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.status-bar-left, .status-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.git-status {
+  background-color: #0078d4;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.git-status.git-status-clean {
+  background-color: #58b087;
+}
+
+.git-status.git-status-modified {
+  background-color: #d39a00;
+}
+
+.git-status.git-status-disconnected {
+  background-color: #d16c6c;
+}

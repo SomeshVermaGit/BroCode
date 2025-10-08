@@ -1,0 +1,39 @@
+/* EditorArea.css - VS Code-like editor area styles */
+
+.editor-area {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background-color: #1e1e1e;
+}
+
+.editor-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.empty-editor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: #1e1e1e;
+  color: #9eaab5;
+}
+
+.welcome-message {
+  text-align: center;
+}
+
+.welcome-message h2 {
+  margin: 0;
+  font-size: 1.5em;
+  color: #cccccc;
+}
+
+.welcome-message p {
+  margin-top: 10px;
+  font-size: 1.1em;
+}

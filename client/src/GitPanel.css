@@ -1,0 +1,109 @@
+/* GitPanel.css - VS Code-like Git panel styles */
+
+.git-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.git-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.git-header h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.git-sync-btn {
+  background-color: #0e639c;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.git-sync-btn:hover {
+  background-color: #1177bb;
+}
+
+.changed-file {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.changed-file:hover {
+  background-color: #2a2d2e;
+}
+
+.file-icon {
+  margin-right: 6px;
+}
+
+.file-name {
+  flex: 1;
+  font-size: 13px;
+}
+
+.file-status {
+  background-color: #3794ff;
+  color: white;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 11px;
+  margin-left: 5px;
+}
+
+.changed-file:nth-child(2n) .file-status {
+  background-color: #e2c08d;
+}
+
+.commit-section {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.commit-message {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px;
+  border: 1px solid #454545;
+  border-radius: 3px;
+  background-color: #2d2d2d;
+  color: #cccccc;
+  resize: vertical;
+  font-size: 13px;
+}
+
+.commit-btn {
+  align-self: flex-end;
+  background-color: #0e639c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.commit-btn:hover:enabled {
+  background-color: #1177bb;
+}
+
+.commit-btn:disabled {
+  background-color: #454545;
+  cursor: not-allowed;
+}

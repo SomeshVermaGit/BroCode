@@ -1,0 +1,175 @@
+/* RepositoryManager.css - Styles for repository management component */
+
+.repository-manager {
+  padding: 10px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.repo-header {
+  margin-bottom: 15px;
+}
+
+.repo-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #cccccc;
+}
+
+.create-repo-form {
+  background-color: #2d2d2d;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #454545;
+  border-radius: 3px;
+  background-color: #3c3c3c;
+  color: #cccccc;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.create-repo-btn {
+  background-color: #0e639c;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13px;
+  width: 100%;
+}
+
+.create-repo-btn:hover {
+  background-color: #1177bb;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #cccccc;
+}
+
+.repositories-list h4 {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: #cccccc;
+}
+
+.no-repos {
+  text-align: center;
+  padding: 20px;
+  color: #9eaab5;
+  font-style: italic;
+}
+
+.repositories-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.repo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px;
+  border-radius: 3px;
+  margin-bottom: 5px;
+}
+
+.repo-item:hover {
+  background-color: #2a2d2e;
+}
+
+.repo-info {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.repo-icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.repo-details {
+  flex: 1;
+}
+
+.repo-name {
+  color: #4e94ce;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 13px;
+  display: block;
+}
+
+.repo-name:hover {
+  text-decoration: underline;
+}
+
+.repo-description {
+  color: #9eaab5;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.repo-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.repo-visibility {
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.repo-visibility.public {
+  background-color: #58b087;
+  color: #ffffff;
+}
+
+.repo-visibility.private {
+  background-color: #d16c6c;
+  color: #ffffff;
+}
+
+.repo-language {
+  font-size: 11px;
+  color: #cccccc;
+}
+
+.repo-stars {
+  font-size: 11px;
+  color: #cccccc;
+}

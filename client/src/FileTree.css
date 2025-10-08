@@ -1,0 +1,100 @@
+/* FileTree.css - Enhanced file tree styles */
+
+.file-tree {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.file-tree-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.file-tree-header h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #cccccc;
+}
+
+.github-auth-toggle {
+  background: none;
+  border: none;
+  color: #cccccc;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.github-auth-toggle:hover {
+  background-color: #2a2d2e;
+}
+
+.file-tree-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.folder-item {
+  margin-bottom: 2px;
+}
+
+.folder-header {
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.folder-header:hover {
+  background-color: #2a2d2e;
+}
+
+.folder-toggle {
+  margin-right: 4px;
+  font-size: 10px;
+}
+
+.folder-icon {
+  margin-right: 6px;
+  color: #75beff;
+}
+
+.folder-name {
+  font-size: 13px;
+}
+
+.folder-content {
+  margin-left: 16px;
+  padding-left: 8px;
+  border-left: 1px solid #454545;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  padding: 2px 4px 2px 20px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+.file-item:hover {
+  background-color: #2a2d2e;
+}
+
+.file-icon {
+  margin-right: 6px;
+  color: #cccccc;
+}
+
+.file-name {
+  color: #cccccc;
+}

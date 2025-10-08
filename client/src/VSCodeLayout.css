@@ -1,0 +1,59 @@
+/* VSCodeLayout.css - Main VS Code layout styles */
+
+.vscode-workbench {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: #1e1e1e;
+  color: #cccccc;
+  font-family: 'Segoe WPC', 'Segoe UI', sans-serif;
+}
+
+.activity-bar {
+  width: 48px;
+  background-color: #333333;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  box-sizing: border-box;
+}
+
+.activity-bar-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: #ffffff;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.activity-bar-icon:hover {
+  background-color: #3d3d3d;
+}
+
+.activity-bar-icon.active {
+  background-color: #2a2d2e;
+}
+
+.activity-bar-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.main-content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #1e1e1e;
+}
